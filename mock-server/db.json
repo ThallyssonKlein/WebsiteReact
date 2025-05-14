@@ -1,0 +1,59 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Eletrônicos"
+    },
+    {
+      "id": 2,
+      "name": "Roupas"
+    },
+    {
+      "id": 3,
+      "name": "Livros"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Smartphone XYZ",
+      "image": "https://via.placeholder.com/150",
+      "priceFisica": 1999.99,
+      "priceJuridica": 1799.99
+    },
+    {
+      "id": 2,
+      "name": "Notebook ABC",
+      "image": "https://via.placeholder.com/150",
+      "priceFisica": 4999.99,
+      "priceJuridica": 4499.99
+    },
+    {
+      "id": 3,
+      "name": "Camiseta Básica",
+      "image": "https://via.placeholder.com/150",
+      "priceFisica": 49.99,
+      "priceJuridica": 39.99
+    }
+  ],
+  "subcategories": [
+    {
+      "id": 1,
+      "name": "Smartphones",
+      "categoryId": 1,
+      "products": [1]
+    },
+    {
+      "id": 2,
+      "name": "Notebooks",
+      "categoryId": 1,
+      "products": [2]
+    },
+    {
+      "id": 3,
+      "name": "Camisetas",
+      "categoryId": 2,
+      "products": [3]
+    }
+  ]
+} 

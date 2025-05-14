@@ -1,0 +1,4 @@
+{
+  "/api/categories/:categoryId/subcategories/all/grouped_products": "/subcategories?categoryId=:categoryId",
+  "/api/products/recents": "/products"
+} 
