@@ -45,10 +45,7 @@ function HomePage({ categoriesData, recentProductsData, userType }: HomePageProp
     const [selectedCategory, setSelectedCategory] = useState<Category | null>(categories[0] || null);
     const [groupedProducts, setGroupedProducts] = useState<Subcategory[]>([]);
     const [recentProducts, setRecentProducts] = useState<Product[]>(recentProductsData);
-    const [cart, setCart] = useState<Cart>(() => {
-        const savedCart = localStorage.getItem('cart');
-        return savedCart ? JSON.parse(savedCart) : {};
-    });
+    const [cart, setCart] = useState<Cart>({});
     const [username, setUsername] = useState<string | null>(() => {
         if (typeof window !== 'undefined') {
             return localStorage.getItem('username') || null;
@@ -64,9 +61,16 @@ function HomePage({ categoriesData, recentProductsData, userType }: HomePageProp
         }
     }, [selectedCategory]);
 
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const savedCart = localStorage.getItem('cart');
+            setCart(savedCart ? JSON.parse(savedCart) : {});
+        }
+    }, []);
+
     const fetchGroupedProducts = async (categoryId: number): Promise<void> => {
         try {
-            const response = await axios.get(`http://localhost:8000/api/categories/${categoryId}/subcategories/all/grouped_products/`);
+            const response = await axios.get(`http://localhost:8080/api/categories/${categoryId}/subcategories/all/grouped_products/`);
             setGroupedProducts(response.data);
         } catch (error) {
             console.error(error);
@@ -282,8 +286,8 @@ export async function getStaticProps(): Promise<{
 
     try {
         const [categoriesResponse, recentProductsResponse] = await Promise.all([
-            axios.get<Category[]>('http://localhost:8000/api/categories/'),
-            axios.get<Product[]>('http://localhost:8000/api/products/recents/')
+            axios.get<Category[]>('http://localhost:8080/api/categories/'),
+            axios.get<Product[]>('http://localhost:8080/api/products/recents/')
         ]);
 
         categoriesData = categoriesResponse.data;
